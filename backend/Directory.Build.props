@@ -1,0 +1,27 @@
+<Project>
+
+  <!--
+    Единый механический контроль стиля для всех проектов backend/ (src/** и tests/**).
+    До появления этого файла ни .editorconfig, ни Directory.Build.props не существовали,
+    поэтому IDE0005 (лишний using) и CS1591 (отсутствующий XML-doc) не срабатывали ни в IDE,
+    ни на сборке — см. .dsh-switchman/audit/05-extra-usings.md.
+
+    WarningsAsErrors поднят ровно для двух кодов:
+      CS1591  — публичный тип или член без XML-документации (GenerateDocumentationFile=true в csproj);
+      IDE0005 — директива using, дублирующая implicit global using (ImplicitUsings=enable).
+    TreatWarningsAsErrors намеренно НЕ включён: все остальные предупреждения остаются
+    предупреждениями и не валят сборку.
+
+    EnforceCodeStyleInBuild=true обязателен: без него правила IDE00xx из .editorconfig не
+    выполняются при сборке из CLI/CI, а только в IDE.
+
+    TargetFramework, ImplicitUsings, Nullable и GenerateDocumentationFile здесь отсутствуют
+    сознательно: Directory.Build.props импортируется до csproj, поэтому csproj остаётся
+    единственным источником этих значений и ничего не переопределяется.
+  -->
+  <PropertyGroup>
+    <WarningsAsErrors>CS1591;IDE0005</WarningsAsErrors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,32 @@
+# Стиль и кодировка для всего дерева backend/. Файл — корневой: поиск .editorconfig выше
+# по дереву каталогов здесь останавливается.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.cs]
+indent_size = 4
+
+# Порядок и размещение директив using.
+dotnet_sort_system_directives_first = true
+csharp_using_directive_placement = outside_namespace
+
+# IDE0005 — лишний using (дубль implicit global using). В Directory.Build.props этот код
+# поднят в WarningsAsErrors, поэтому на сборке он становится ошибкой.
+dotnet_diagnostic.IDE0005.severity = warning
+
+# IDE0055 — форматирование (выравнивание, переносы, пробелы). Остаётся предупреждением:
+# в WarningsAsErrors не входит.
+dotnet_diagnostic.IDE0055.severity = warning
+
+[*.{csproj,props,targets}]
+indent_size = 2
+
+[*.{json,xml,config}]
+indent_size = 2
